@@ -1,5 +1,5 @@
 -- Tiệm Nhà Meo: tạo bảng dữ liệu và giới hạn quyền sửa cho một email quản trị.
--- THAY admin@example.com bên dưới bằng email bạn sẽ dùng để đăng nhập Supabase Auth.
+-- Email quản trị: ebenabi885767@gmail.com
 
 create table if not exists public.site_data (
   id integer primary key check (id = 1),
@@ -23,7 +23,9 @@ using (true);
 create policy "Only site owner can insert site data"
 on public.site_data for insert
 to authenticated
-with check ((auth.jwt() ->> 'email') = 'admin@example.com'create policy "Only site owner can update site data"
+with check ((auth.jwt() ->> 'email') = 'ebenabi885767@gmail.com');
+
+create policy "Only site owner can update site data"
 on public.site_data for update
 to authenticated
 using ((auth.jwt() ->> 'email') = 'ebenabi885767@gmail.com')
