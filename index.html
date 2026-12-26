@@ -47,7 +47,7 @@ const starter={
  {id:"12.2",image:"",items:[{name:"cardigan đỏ",url:""},{name:"quần ống rộng",url:""},{name:"áo ren trắng",url:""},{name:"giày bệt",url:""}],tags:["áo len","quần","áo ren","🔥 tết"],rank:1},
  {id:"8.6",image:"",items:[{name:"áo khoác sáng màu",url:""},{name:"chân váy",url:""},{name:"mũ beret",url:""},{name:"boot cao cổ",url:""}],tags:["áo khoác dạ","váy","🔥 đi sapa"],rank:2}
  ]};
-const CLOUD={url:"",anonKey:""};let cloudSession=null,cloudReady=false,cloudBusy=false;let data=loadData(),activeFilter="",editingId=null,activeTab="sets";
+const CLOUD={url:"https://xksjkxvpinevleiromxf.supabase.co",anonKey:"sb_publishable_S51d6VK6D_4B-NAGEHXYdw_wFvHd7Gx"};let cloudSession=null,cloudReady=false,cloudBusy=false;let data=loadData(),activeFilter="",editingId=null,activeTab="sets";
 function loadData(){try{return JSON.parse(localStorage.getItem("gudongian_data"))||structuredClone(starter)}catch(e){return JSON.parse(JSON.stringify(starter))}}
 async function save(){localStorage.setItem("gudongian_data",JSON.stringify(data));renderStore();if(cloudReady&&cloudSession){try{await cloudSave();toast("Đã lưu và đồng bộ với mọi thiết bị.")}catch(e){toast("Đã lưu tạm trên máy này; đồng bộ lỗi: "+e.message)}}else toast("Đã lưu trên máy này. Cần cấu hình cloud để đồng bộ.")}
 function toast(t){let x=document.getElementById("toast");x.textContent=t;x.style.display="block";setTimeout(()=>x.style.display="none",2400)}
