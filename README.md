@@ -1,17 +1,37 @@
-# Tiệm Nhà Meo
+# Tiệm Nhà Meo — đồng bộ nhiều thiết bị
 
-Website gợi ý phối đồ với tìm kiếm, lọc danh mục, bảng xếp hạng và trang quản trị.
+Website sử dụng Supabase làm cơ sở dữ liệu chung. GitHub Pages vẫn là nơi lưu trữ giao diện; Supabase lưu dữ liệu outfit.
 
-## Quản trị
-- Nhấn **⚙ Quản trị** ở góc trên website.
-- Mật khẩu lần đầu: **12345678**. Đổi mật khẩu trong **Cài đặt & dữ liệu**.
-- Có thể thêm, sửa, xóa outfit; tải ảnh hoặc dán URL; sửa từng món và link mua; quản lý danh mục, thứ hạng, màu sắc và tên trang.
-- Dữ liệu được lưu trên trình duyệt đang sử dụng. Hãy xuất JSON để sao lưu hoặc chuyển sang thiết bị khác.
+## Bước 1 — Tạo Supabase project
+1. Tạo project tại https://supabase.com/dashboard
+2. Mở **Project Settings → API** (hoặc API Keys).
+3. Sao chép **Project URL** và **publishable/anon key** (KHÔNG dùng service_role/secret key).
 
-## GitHub Pages
-Workflow tự động nằm tại `.github/workflows/pages.yml`.
-Trong repository, mở **Settings → Pages** và chọn **Source: GitHub Actions** nếu mục này chưa được bật.
-Địa chỉ sau khi GitHub hoàn thành triển khai:
-https://ebenabi885767-droid.github.io/tiem.nha_meo/
+## Bước 2 — Tạo bảng
+Mở **SQL Editor** trong Supabase và chạy toàn bộ nội dung file `supabase-setup.sql`.
+Bảng cho phép mọi người đọc dữ liệu, nhưng chỉ tài khoản đã đăng nhập mới được thêm/sửa/xóa.
 
-Lưu ý: đăng nhập quản trị ở phiên bản tĩnh chỉ khóa giao diện trong trình duyệt, không phải cơ chế xác thực máy chủ. Không lưu thông tin bí mật trong trang này.
+## Bước 3 — Tạo tài khoản quản trị
+Trong Supabase: **Authentication → Users → Add user**. Tạo email và mật khẩu quản trị. Tắt public signups nếu không cần thêm người quản trị.
+
+## Bước 4 — Điền cấu hình công khai vào index.html
+Tìm dòng:
+```js
+const CLOUD={url:"",anonKey:""};
+```
+Điền Project URL và publishable/anon key vào hai dấu ngoặc kép tương ứng. Đây là khóa public dùng ở trình duyệt; bảo mật được thực thi bằng RLS, không phải giấu key.
+
+## Bước 5 — Commit lên GitHub
+Commit `index.html`. GitHub Actions sẽ tự triển khai lại Pages.
+Mở website → **Quản trị** → đăng nhập bằng email/mật khẩu vừa tạo.
+
+## Chuyển dữ liệu cũ lên cloud
+Sau khi kết nối và đăng nhập, vào **Cài đặt & dữ liệu**. Nút tải cloud chỉ tải dữ liệu đang có; để đưa dữ liệu cũ của trình duyệt lên cloud, dùng Xuất JSON trước khi cấu hình, sau đó nhập JSON trong quản trị khi đã đăng nhập. Lần lưu tiếp theo sẽ ghi lên cloud.
+
+## Đồng bộ
+- Khách xem dữ liệu công khai từ cùng một hàng dữ liệu.
+- Quản trị viên lưu thay đổi lên Supabase.
+- Các thiết bị khác tự tải lại tối đa khoảng 20 giây, hoặc khi quay lại tab website.
+- Ảnh nên dùng URL công khai; ảnh nhúng quá lớn không phù hợp để lưu trực tiếp trong một hàng JSON.
+
+**Quan trọng:** Không bao giờ đưa service_role key vào HTML/GitHub. Supabase URL và publishable/anon key là thông tin public; RLS giới hạn quyền ghi cho người đã đăng nhập.
