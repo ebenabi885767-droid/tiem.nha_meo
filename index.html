@@ -72,7 +72,7 @@ function renderStore(){
   let hay=[s.id,...s.items.map(x=>x.name),...s.tags].join(" ").toLowerCase();
   return (!q||hay.includes(q))&&(!activeFilter||s.tags.includes(activeFilter))&&(!selectedBoardCat||s.tags.includes(selectedBoardCat));
  });
- if(!matching.length)return;shown+=matching.length;
+ shown+=matching.length;
  let box=document.createElement("section");box.className="section";
  box.innerHTML=`<div class="sectionhead"><span>${esc(sec.title)}</span><span class="pill">${esc(sec.badge)}</span></div><div class="boardchips"></div><div class="cards"></div><div class="detail" id="detail-${si}"></div>`;
  let chips=box.querySelector(".boardchips"),cards=box.querySelector(".cards");
@@ -81,6 +81,7 @@ function renderStore(){
   boardCats.forEach(cat=>{let b=document.createElement("button");b.className="chip"+(selectedBoardCat===cat?" active":"");b.textContent=cat;b.onclick=()=>{boardFilters[sec.id]=selectedBoardCat===cat?"":cat;renderStore()};chips.appendChild(b)});
  }
  matching.forEach((s,i)=>{let card=document.createElement("article");card.className="card";card.innerHTML=`<div class="rank">${s.rank===1?"👑 ":""}#${s.rank||i+1}</div><img src="${s.image||placeholder(s.id)}" alt="Outfit ${esc(s.id)}"><div class="setname">set ${esc(s.id)}</div>`;card.onclick=()=>{cards.querySelectorAll(".card").forEach(c=>c.classList.remove("selected"));card.classList.add("selected");showDetail(s,box.querySelector(".detail"))};cards.appendChild(card)});
+ if(!matching.length){let note=document.createElement("p");note.className="muted";note.style.cssText="text-align:center;padding:18px 8px;margin:0";note.textContent="Bảng này chưa có outfit. Hãy vào Quản trị → Bảng xếp hạng và thêm mã set đã tạo trong mục Outfit.";cards.appendChild(note)}
  sections.appendChild(box)
  });
  document.getElementById("count").textContent=`Có ${data.sections.length} bảng xếp hạng (${shown} set đang hiển thị)`;document.getElementById("empty").style.display=shown?"none":"block";
