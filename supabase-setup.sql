@@ -23,13 +23,11 @@ using (true);
 create policy "Only site owner can insert site data"
 on public.site_data for insert
 to authenticated
-with check ((auth.jwt() ->> 'email') = 'admin@example.com');
-
-create policy "Only site owner can update site data"
+with check ((auth.jwt() ->> 'email') = 'ebenabi885767@gmail.com'create policy "Only site owner can update site data"
 on public.site_data for update
 to authenticated
-using ((auth.jwt() ->> 'email') = 'admin@example.com')
-with check ((auth.jwt() ->> 'email') = 'admin@example.com');
+using ((auth.jwt() ->> 'email') = 'ebenabi885767@gmail.com')
+with check ((auth.jwt() ->> 'email') = 'ebenabi885767@gmail.com');
 
 grant select on public.site_data to anon, authenticated;
 grant insert, update on public.site_data to authenticated;
